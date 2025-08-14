@@ -1,0 +1,17 @@
+{% extends 'accounts/base.html' %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+<div class="auth-container">
+    <h2 class="text-center mb-4">Patient Registration</h2>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form|crispy }}
+        <button type="submit" class="btn btn-primary w-100 mt-3">Register</button>
+    </form>
+    <div class="text-center mt-3">
+        <p>Already have an account? <a href="{% url 'login' %}">Login</a></p>
+        <p>Are you a doctor? <a href="{% url 'doctor_signup' %}">Register here</a></p>
+    </div>
+</div>
+{% endblock %}

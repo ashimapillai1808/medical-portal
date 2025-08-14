@@ -1,0 +1,56 @@
+{% extends 'accounts/base.html' %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="text-center">
+        {% if user.profile_picture %}
+            <img src="{{ user.profile_picture.url }}" alt="Profile Picture" class="profile-pic">
+        {% endif %}
+        <h2>Welcome, Dr. {{ user.first_name }} {{ user.last_name }}</h2>
+        <p class="text-muted">Doctor Dashboard</p>
+    </div>
+
+    <div class="row mt-5">
+        <div class="col-md-3">
+            <div class="list-group">
+                <a href="#" class="list-group-item list-group-item-action active">Profile</a>
+                <a href="#" class="list-group-item list-group-item-action">Appointments</a>
+                <a href="#" class="list-group-item list-group-item-action">Patients</a>
+                <a href="#" class="list-group-item list-group-item-action">Prescriptions</a>
+            </div>
+        </div>
+        <div class="col-md-9">
+            <div class="card">
+                <div class="card-header">
+                    <h4>Professional Information</h4>
+                </div>
+                <div class="card-body">
+                    <table class="table">
+                        <tr>
+                            <th>Username</th>
+                            <td>{{ user.username }}</td>
+                        </tr>
+                        <tr>
+                            <th>Email</th>
+                            <td>{{ user.email }}</td>
+                        </tr>
+                        <tr>
+                            <th>Address</th>
+                            <td>{{ user.address_line1 }}, {{ user.city }}, {{ user.state }} - {{ user.pincode }}</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h4>Today's Appointments</h4>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted">No appointments scheduled for today.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends 'accounts/base.html' %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+<div class="auth-container mx-auto" style="max-width: 400px;">
+    <h2 class="text-center mb-4">Medical Portal</h2>
+    <h3 class="text-center mb-4">Login</h3>
+    
+    <form method="post">
+        {% csrf_token %}
+        
+        <div class="mb-3">
+            {{ form.username|as_crispy_field }}
+        </div>
+        
+        <div class="mb-3">
+            {{ form.password|as_crispy_field }}
+        </div>
+        
+        <button type="submit" class="btn btn-primary w-100 mt-3">Login</button>
+        
+        <div class="text-center mt-4">
+            <p class="mb-2">Don't have an account?</p>
+            <div class="d-flex justify-content-center gap-2">
+                <a href="{% url 'patient_signup' %}" class="btn btn-outline-primary btn-sm">Patient Signup</a>
+                <a href="{% url 'doctor_signup' %}" class="btn btn-outline-primary btn-sm">Doctor Signup</a>
+            </div>
+        </div>
+    </form>
+</div>
+
+<style>
+    /* Custom styles for the form */
+    .auth-container {
+        padding: 2rem;
+    }
+    /* Make crispy forms fields medium size */
+    .form-control {
+        height: calc(2.25rem + 8px);
+        padding: 0.5rem 0.75rem;
+    }
+    /* Adjust label styling */
+    .form-group label {
+        font-weight: 500;
+    }
+</style>
+{% endblock %}
